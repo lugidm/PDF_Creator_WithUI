@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainFrame));
             textInputDirectory = new TextBox();
             buttonOpenFileExplorer = new Button();
             groupDataInput = new GroupBox();
+            buttonPrepareFolders = new Button();
             tableLayoutOutputAndControl = new TableLayoutPanel();
             flowFolderChooseList = new FlowLayoutPanel();
             panel1 = new Panel();
@@ -43,33 +43,34 @@
             comboBoxChangeAllLanguages = new ComboBox();
             buttonChangeAllLanguages = new Button();
             tableLayoutPanelOutputModifications = new TableLayoutPanel();
-            groupBoxCompression = new GroupBox();
-            textBoxCompressionRate = new TextBox();
-            comboBCompressionAlg = new ComboBox();
             groupBoxOverwrite = new GroupBox();
             radioBOverwriteAsk = new RadioButton();
             radioBOverwritePass = new RadioButton();
             radioBOverwriteOverwrite = new RadioButton();
+            textBoxConsole = new TextBox();
+            groupBoxCompression = new GroupBox();
+            textBoxCompressionRate = new TextBox();
+            comboBCompressionAlg = new ComboBox();
             groupBoxDPI = new GroupBox();
             textBoxDPICorunner = new TextBox();
             label1 = new Label();
             textBoxDPIInput = new TextBox();
             checkBoxDPIEnabled = new CheckBox();
-            textBoxConsole = new TextBox();
-            buttonStart = new Button();
-            buttonStop = new Button();
-            toolTipDirectoryStructure = new ToolTip(components);
+            groupBox1 = new GroupBox();
             tableLayoutPanel2 = new TableLayoutPanel();
-            buttonPrepareFolders = new Button();
+            buttonStop = new Button();
+            buttonStart = new Button();
+            comboBoxOCRMode = new ComboBox();
             groupDataInput.SuspendLayout();
             tableLayoutOutputAndControl.SuspendLayout();
             panel1.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             tableLayoutPanelOutputModifications.SuspendLayout();
-            groupBoxCompression.SuspendLayout();
             groupBoxOverwrite.SuspendLayout();
+            groupBoxCompression.SuspendLayout();
             groupBoxDPI.SuspendLayout();
+            groupBox1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             SuspendLayout();
             // 
@@ -84,7 +85,6 @@
             textInputDirectory.PlaceholderText = "Input Directory";
             textInputDirectory.Size = new Size(600, 24);
             textInputDirectory.TabIndex = 0;
-            toolTipDirectoryStructure.SetToolTip(textInputDirectory, resources.GetString("textInputDirectory.ToolTip"));
             textInputDirectory.KeyDown += textInputDirectory_KeyDown;
             // 
             // buttonOpenFileExplorer
@@ -100,7 +100,6 @@
             buttonOpenFileExplorer.Padding = new Padding(5);
             buttonOpenFileExplorer.Size = new Size(24, 23);
             buttonOpenFileExplorer.TabIndex = 1;
-            toolTipDirectoryStructure.SetToolTip(buttonOpenFileExplorer, resources.GetString("buttonOpenFileExplorer.ToolTip"));
             buttonOpenFileExplorer.UseVisualStyleBackColor = true;
             buttonOpenFileExplorer.Click += buttonOpenFileExplorer_Click;
             // 
@@ -114,10 +113,22 @@
             groupDataInput.Margin = new Padding(5);
             groupDataInput.Name = "groupDataInput";
             groupDataInput.Padding = new Padding(5);
-            groupDataInput.Size = new Size(800, 49);
+            groupDataInput.Size = new Size(800, 54);
             groupDataInput.TabIndex = 2;
             groupDataInput.TabStop = false;
             groupDataInput.Text = "Input Directory";
+            // 
+            // buttonPrepareFolders
+            // 
+            buttonPrepareFolders.BackColor = Color.Cyan;
+            buttonPrepareFolders.Dock = DockStyle.Left;
+            buttonPrepareFolders.Location = new Point(5, 21);
+            buttonPrepareFolders.Name = "buttonPrepareFolders";
+            buttonPrepareFolders.Size = new Size(125, 28);
+            buttonPrepareFolders.TabIndex = 2;
+            buttonPrepareFolders.Text = "Ordner Vorbereiten";
+            buttonPrepareFolders.UseVisualStyleBackColor = false;
+            buttonPrepareFolders.Click += buttonPrepareFolders_Click;
             // 
             // tableLayoutOutputAndControl
             // 
@@ -130,12 +141,12 @@
             tableLayoutOutputAndControl.Controls.Add(tableLayoutPanel2, 1, 0);
             tableLayoutOutputAndControl.Dock = DockStyle.Fill;
             tableLayoutOutputAndControl.GrowStyle = TableLayoutPanelGrowStyle.FixedSize;
-            tableLayoutOutputAndControl.Location = new Point(0, 49);
+            tableLayoutOutputAndControl.Location = new Point(0, 54);
             tableLayoutOutputAndControl.Name = "tableLayoutOutputAndControl";
             tableLayoutOutputAndControl.RowCount = 2;
             tableLayoutOutputAndControl.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             tableLayoutOutputAndControl.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutOutputAndControl.Size = new Size(800, 401);
+            tableLayoutOutputAndControl.Size = new Size(800, 396);
             tableLayoutOutputAndControl.TabIndex = 3;
             // 
             // flowFolderChooseList
@@ -146,7 +157,7 @@
             flowFolderChooseList.FlowDirection = FlowDirection.TopDown;
             flowFolderChooseList.Location = new Point(3, 43);
             flowFolderChooseList.Name = "flowFolderChooseList";
-            flowFolderChooseList.Size = new Size(394, 355);
+            flowFolderChooseList.Size = new Size(394, 350);
             flowFolderChooseList.TabIndex = 0;
             flowFolderChooseList.WrapContents = false;
             // 
@@ -233,48 +244,95 @@
             // 
             tableLayoutPanelOutputModifications.ColumnCount = 1;
             tableLayoutPanelOutputModifications.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanelOutputModifications.Controls.Add(groupBoxCompression, 0, 1);
             tableLayoutPanelOutputModifications.Controls.Add(groupBoxOverwrite, 0, 0);
+            tableLayoutPanelOutputModifications.Controls.Add(textBoxConsole, 0, 4);
+            tableLayoutPanelOutputModifications.Controls.Add(groupBoxCompression, 0, 1);
             tableLayoutPanelOutputModifications.Controls.Add(groupBoxDPI, 0, 2);
-            tableLayoutPanelOutputModifications.Controls.Add(textBoxConsole, 0, 3);
+            tableLayoutPanelOutputModifications.Controls.Add(groupBox1, 0, 3);
             tableLayoutPanelOutputModifications.Dock = DockStyle.Fill;
             tableLayoutPanelOutputModifications.Location = new Point(403, 43);
             tableLayoutPanelOutputModifications.Name = "tableLayoutPanelOutputModifications";
-            tableLayoutPanelOutputModifications.RowCount = 4;
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 13.4243851F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 13.4243822F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 13.4243822F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 59.72685F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanelOutputModifications.Size = new Size(394, 355);
+            tableLayoutPanelOutputModifications.RowCount = 5;
+            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
+            tableLayoutPanelOutputModifications.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
+            tableLayoutPanelOutputModifications.Size = new Size(394, 350);
             tableLayoutPanelOutputModifications.TabIndex = 2;
+            // 
+            // groupBoxOverwrite
+            // 
+            groupBoxOverwrite.Controls.Add(radioBOverwriteAsk);
+            groupBoxOverwrite.Controls.Add(radioBOverwritePass);
+            groupBoxOverwrite.Controls.Add(radioBOverwriteOverwrite);
+            groupBoxOverwrite.Dock = DockStyle.Fill;
+            groupBoxOverwrite.Location = new Point(3, 3);
+            groupBoxOverwrite.Name = "groupBoxOverwrite";
+            groupBoxOverwrite.Size = new Size(388, 46);
+            groupBoxOverwrite.TabIndex = 3;
+            groupBoxOverwrite.TabStop = false;
+            groupBoxOverwrite.Text = "Bestehende PDFs überschreiben";
+            // 
+            // radioBOverwriteAsk
+            // 
+            radioBOverwriteAsk.AutoSize = true;
+            radioBOverwriteAsk.Dock = DockStyle.Left;
+            radioBOverwriteAsk.Location = new Point(176, 19);
+            radioBOverwriteAsk.Name = "radioBOverwriteAsk";
+            radioBOverwriteAsk.Size = new Size(59, 24);
+            radioBOverwriteAsk.TabIndex = 2;
+            radioBOverwriteAsk.Text = "fragen";
+            radioBOverwriteAsk.UseVisualStyleBackColor = true;
+            radioBOverwriteAsk.CheckedChanged += radioBOverwriteAsk_CheckedChanged;
+            // 
+            // radioBOverwritePass
+            // 
+            radioBOverwritePass.AutoSize = true;
+            radioBOverwritePass.Dock = DockStyle.Left;
+            radioBOverwritePass.Location = new Point(46, 19);
+            radioBOverwritePass.Name = "radioBOverwritePass";
+            radioBOverwritePass.Size = new Size(130, 24);
+            radioBOverwritePass.TabIndex = 1;
+            radioBOverwritePass.Text = "nicht überschreiben";
+            radioBOverwritePass.UseVisualStyleBackColor = true;
+            radioBOverwritePass.CheckedChanged += radioBOverwritePass_CheckedChanged;
+            // 
+            // radioBOverwriteOverwrite
+            // 
+            radioBOverwriteOverwrite.AutoSize = true;
+            radioBOverwriteOverwrite.Checked = true;
+            radioBOverwriteOverwrite.Dock = DockStyle.Left;
+            radioBOverwriteOverwrite.Location = new Point(3, 19);
+            radioBOverwriteOverwrite.Name = "radioBOverwriteOverwrite";
+            radioBOverwriteOverwrite.Size = new Size(43, 24);
+            radioBOverwriteOverwrite.TabIndex = 0;
+            radioBOverwriteOverwrite.TabStop = true;
+            radioBOverwriteOverwrite.Text = "alle";
+            radioBOverwriteOverwrite.UseVisualStyleBackColor = true;
+            radioBOverwriteOverwrite.CheckedChanged += radioBOverwriteOverwrite_CheckedChanged;
+            // 
+            // textBoxConsole
+            // 
+            textBoxConsole.AcceptsReturn = true;
+            textBoxConsole.AcceptsTab = true;
+            textBoxConsole.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            textBoxConsole.BorderStyle = BorderStyle.FixedSingle;
+            textBoxConsole.Location = new Point(3, 236);
+            textBoxConsole.MinimumSize = new Size(30, 50);
+            textBoxConsole.Multiline = true;
+            textBoxConsole.Name = "textBoxConsole";
+            textBoxConsole.ScrollBars = ScrollBars.Vertical;
+            textBoxConsole.Size = new Size(388, 111);
+            textBoxConsole.TabIndex = 5;
             // 
             // groupBoxCompression
             // 
             groupBoxCompression.Controls.Add(textBoxCompressionRate);
             groupBoxCompression.Controls.Add(comboBCompressionAlg);
-            groupBoxCompression.Dock = DockStyle.Fill;
-            groupBoxCompression.Location = new Point(3, 50);
+            groupBoxCompression.Location = new Point(3, 55);
             groupBoxCompression.Name = "groupBoxCompression";
-            groupBoxCompression.Size = new Size(388, 41);
+            groupBoxCompression.Size = new Size(388, 43);
             groupBoxCompression.TabIndex = 0;
             groupBoxCompression.TabStop = false;
             groupBoxCompression.Text = "Kompression";
@@ -293,73 +351,22 @@
             // 
             comboBCompressionAlg.Anchor = AnchorStyles.Left;
             comboBCompressionAlg.FormattingEnabled = true;
-            comboBCompressionAlg.Location = new Point(6, 15);
+            comboBCompressionAlg.Location = new Point(6, 16);
             comboBCompressionAlg.Name = "comboBCompressionAlg";
             comboBCompressionAlg.Size = new Size(118, 23);
             comboBCompressionAlg.TabIndex = 1;
             comboBCompressionAlg.SelectedIndexChanged += comboBCompressionAlg_SelectedIndexChanged;
             // 
-            // groupBoxOverwrite
-            // 
-            groupBoxOverwrite.Controls.Add(radioBOverwriteAsk);
-            groupBoxOverwrite.Controls.Add(radioBOverwritePass);
-            groupBoxOverwrite.Controls.Add(radioBOverwriteOverwrite);
-            groupBoxOverwrite.Dock = DockStyle.Fill;
-            groupBoxOverwrite.Location = new Point(3, 3);
-            groupBoxOverwrite.Name = "groupBoxOverwrite";
-            groupBoxOverwrite.Size = new Size(388, 41);
-            groupBoxOverwrite.TabIndex = 3;
-            groupBoxOverwrite.TabStop = false;
-            groupBoxOverwrite.Text = "Bestehende PDFs überschreiben";
-            // 
-            // radioBOverwriteAsk
-            // 
-            radioBOverwriteAsk.AutoSize = true;
-            radioBOverwriteAsk.Dock = DockStyle.Left;
-            radioBOverwriteAsk.Location = new Point(176, 19);
-            radioBOverwriteAsk.Name = "radioBOverwriteAsk";
-            radioBOverwriteAsk.Size = new Size(59, 19);
-            radioBOverwriteAsk.TabIndex = 2;
-            radioBOverwriteAsk.Text = "fragen";
-            radioBOverwriteAsk.UseVisualStyleBackColor = true;
-            radioBOverwriteAsk.CheckedChanged += radioBOverwriteAsk_CheckedChanged;
-            // 
-            // radioBOverwritePass
-            // 
-            radioBOverwritePass.AutoSize = true;
-            radioBOverwritePass.Dock = DockStyle.Left;
-            radioBOverwritePass.Location = new Point(46, 19);
-            radioBOverwritePass.Name = "radioBOverwritePass";
-            radioBOverwritePass.Size = new Size(130, 19);
-            radioBOverwritePass.TabIndex = 1;
-            radioBOverwritePass.Text = "nicht überschreiben";
-            radioBOverwritePass.UseVisualStyleBackColor = true;
-            radioBOverwritePass.CheckedChanged += radioBOverwritePass_CheckedChanged;
-            // 
-            // radioBOverwriteOverwrite
-            // 
-            radioBOverwriteOverwrite.AutoSize = true;
-            radioBOverwriteOverwrite.Checked = true;
-            radioBOverwriteOverwrite.Dock = DockStyle.Left;
-            radioBOverwriteOverwrite.Location = new Point(3, 19);
-            radioBOverwriteOverwrite.Name = "radioBOverwriteOverwrite";
-            radioBOverwriteOverwrite.Size = new Size(43, 19);
-            radioBOverwriteOverwrite.TabIndex = 0;
-            radioBOverwriteOverwrite.TabStop = true;
-            radioBOverwriteOverwrite.Text = "alle";
-            radioBOverwriteOverwrite.UseVisualStyleBackColor = true;
-            radioBOverwriteOverwrite.CheckedChanged += radioBOverwriteOverwrite_CheckedChanged;
-            // 
             // groupBoxDPI
             // 
+            groupBoxDPI.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             groupBoxDPI.Controls.Add(textBoxDPICorunner);
             groupBoxDPI.Controls.Add(label1);
             groupBoxDPI.Controls.Add(textBoxDPIInput);
             groupBoxDPI.Controls.Add(checkBoxDPIEnabled);
-            groupBoxDPI.Dock = DockStyle.Fill;
-            groupBoxDPI.Location = new Point(3, 97);
+            groupBoxDPI.Location = new Point(3, 107);
             groupBoxDPI.Name = "groupBoxDPI";
-            groupBoxDPI.Size = new Size(388, 41);
+            groupBoxDPI.Size = new Size(388, 46);
             groupBoxDPI.TabIndex = 4;
             groupBoxDPI.TabStop = false;
             groupBoxDPI.Text = "DPI anpassen (400x400 ist ausreichend)";
@@ -377,7 +384,7 @@
             // 
             label1.Anchor = AnchorStyles.Left;
             label1.AutoSize = true;
-            label1.Location = new Point(184, 14);
+            label1.Location = new Point(184, 17);
             label1.Name = "label1";
             label1.Size = new Size(13, 15);
             label1.TabIndex = 2;
@@ -398,7 +405,7 @@
             // 
             checkBoxDPIEnabled.Anchor = AnchorStyles.Left;
             checkBoxDPIEnabled.AutoSize = true;
-            checkBoxDPIEnabled.Location = new Point(6, 14);
+            checkBoxDPIEnabled.Location = new Point(6, 17);
             checkBoxDPIEnabled.Name = "checkBoxDPIEnabled";
             checkBoxDPIEnabled.Size = new Size(77, 19);
             checkBoxDPIEnabled.TabIndex = 0;
@@ -406,50 +413,15 @@
             checkBoxDPIEnabled.UseVisualStyleBackColor = true;
             checkBoxDPIEnabled.CheckedChanged += checkBoxDPIEnabled_CheckedChanged;
             // 
-            // textBoxConsole
+            // groupBox1
             // 
-            textBoxConsole.AcceptsReturn = true;
-            textBoxConsole.AcceptsTab = true;
-            textBoxConsole.BorderStyle = BorderStyle.FixedSingle;
-            textBoxConsole.Dock = DockStyle.Fill;
-            textBoxConsole.Location = new Point(3, 144);
-            textBoxConsole.MinimumSize = new Size(0, 50);
-            textBoxConsole.Multiline = true;
-            textBoxConsole.Name = "textBoxConsole";
-            textBoxConsole.ScrollBars = ScrollBars.Vertical;
-            textBoxConsole.Size = new Size(388, 208);
-            textBoxConsole.TabIndex = 5;
-            // 
-            // buttonStart
-            // 
-            buttonStart.BackColor = Color.DarkKhaki;
-            buttonStart.Dock = DockStyle.Fill;
-            buttonStart.Location = new Point(3, 3);
-            buttonStart.Name = "buttonStart";
-            buttonStart.Size = new Size(191, 28);
-            buttonStart.TabIndex = 0;
-            buttonStart.Text = "Start";
-            buttonStart.UseVisualStyleBackColor = false;
-            buttonStart.Click += buttonStart_Click;
-            // 
-            // buttonStop
-            // 
-            buttonStop.BackColor = Color.RosyBrown;
-            buttonStop.Dock = DockStyle.Fill;
-            buttonStop.Enabled = false;
-            buttonStop.Location = new Point(200, 3);
-            buttonStop.Name = "buttonStop";
-            buttonStop.Size = new Size(191, 28);
-            buttonStop.TabIndex = 1;
-            buttonStop.Text = "Stop";
-            buttonStop.UseVisualStyleBackColor = false;
-            buttonStop.Click += buttonStop_Click;
-            // 
-            // toolTipDirectoryStructure
-            // 
-            toolTipDirectoryStructure.ToolTipIcon = ToolTipIcon.Info;
-            toolTipDirectoryStructure.ToolTipTitle = "Directory Structure";
-            toolTipDirectoryStructure.Popup += toolTipDirectoryStructure_Popup;
+            groupBox1.Controls.Add(comboBoxOCRMode);
+            groupBox1.Location = new Point(3, 159);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(388, 46);
+            groupBox1.TabIndex = 6;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "OCR";
             // 
             // tableLayoutPanel2
             // 
@@ -468,17 +440,39 @@
             tableLayoutPanel2.Size = new Size(394, 34);
             tableLayoutPanel2.TabIndex = 3;
             // 
-            // buttonPrepareFolders
+            // buttonStop
             // 
-            buttonPrepareFolders.BackColor = Color.Cyan;
-            buttonPrepareFolders.Dock = DockStyle.Left;
-            buttonPrepareFolders.Location = new Point(5, 21);
-            buttonPrepareFolders.Name = "buttonPrepareFolders";
-            buttonPrepareFolders.Size = new Size(125, 23);
-            buttonPrepareFolders.TabIndex = 2;
-            buttonPrepareFolders.Text = "Ordner Vorbereiten";
-            buttonPrepareFolders.UseVisualStyleBackColor = false;
-            buttonPrepareFolders.Click += buttonPrepareFolders_Click;
+            buttonStop.BackColor = Color.RosyBrown;
+            buttonStop.Dock = DockStyle.Fill;
+            buttonStop.Enabled = false;
+            buttonStop.Location = new Point(200, 3);
+            buttonStop.Name = "buttonStop";
+            buttonStop.Size = new Size(191, 28);
+            buttonStop.TabIndex = 1;
+            buttonStop.Text = "Stop";
+            buttonStop.UseVisualStyleBackColor = false;
+            buttonStop.Click += buttonStop_Click;
+            // 
+            // buttonStart
+            // 
+            buttonStart.BackColor = Color.DarkKhaki;
+            buttonStart.Dock = DockStyle.Fill;
+            buttonStart.Location = new Point(3, 3);
+            buttonStart.Name = "buttonStart";
+            buttonStart.Size = new Size(191, 28);
+            buttonStart.TabIndex = 0;
+            buttonStart.Text = "Start";
+            buttonStart.UseVisualStyleBackColor = false;
+            buttonStart.Click += buttonStart_Click;
+            // 
+            // comboBoxOCRMode
+            // 
+            comboBoxOCRMode.FormattingEnabled = true;
+            comboBoxOCRMode.Location = new Point(6, 17);
+            comboBoxOCRMode.Name = "comboBoxOCRMode";
+            comboBoxOCRMode.Size = new Size(376, 23);
+            comboBoxOCRMode.TabIndex = 0;
+            comboBoxOCRMode.SelectedIndexChanged += comboBoxOCRMode_SelectedIndexChanged;
             // 
             // MainFrame
             // 
@@ -503,12 +497,13 @@
             flowLayoutPanel1.PerformLayout();
             tableLayoutPanelOutputModifications.ResumeLayout(false);
             tableLayoutPanelOutputModifications.PerformLayout();
-            groupBoxCompression.ResumeLayout(false);
-            groupBoxCompression.PerformLayout();
             groupBoxOverwrite.ResumeLayout(false);
             groupBoxOverwrite.PerformLayout();
+            groupBoxCompression.ResumeLayout(false);
+            groupBoxCompression.PerformLayout();
             groupBoxDPI.ResumeLayout(false);
             groupBoxDPI.PerformLayout();
+            groupBox1.ResumeLayout(false);
             tableLayoutPanel2.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -543,8 +538,9 @@
         private TextBox textBoxConsole;
         private TableLayoutPanel tableLayoutPanel1;
         private FlowLayoutPanel flowLayoutPanel1;
-        private ToolTip toolTipDirectoryStructure;
         private TableLayoutPanel tableLayoutPanel2;
         private Button buttonPrepareFolders;
+        private GroupBox groupBox1;
+        private ComboBox comboBoxOCRMode;
     }
 }

@@ -13,6 +13,8 @@ namespace AdobeAutomationWithUI
         private string[] languages = { };
         public List<FolderSelectionInfo> selectedFolders;
         private string selectedOverwriteMode = "Overwrite";
+        private OCRMode selectedOCRMode = OCRMode.Tesseract;
+        private string[] OCRModeNames = new string[] { "Automatisch (Tesseract): Langsam, ohne zusätzlichen Aufwand", "Adobe: Alle PDFs werden in Adobe geöffnet", "Kein OCR durchführen"};
         private bool dpi_change_enabled = false;
         public MainFrame()
         {
@@ -23,6 +25,8 @@ namespace AdobeAutomationWithUI
             comboBoxChangeAllLanguages.Items.AddRange(languages);
             comboBCompressionAlg.Items.AddRange(new string[] { "None", "Group4", "JPEG" });
             comboBCompressionAlg.SelectedIndex = 0; // Standardmäßig "None" auswählen
+            comboBoxOCRMode.Items.AddRange(OCRModeNames);
+            comboBoxOCRMode.SelectedIndex = 0; // Standardmäßig "Automatisch (Tesseract)" auswählen
         }
         private void CheckAvailableLanguages(string directory)
         {
@@ -244,7 +248,7 @@ namespace AdobeAutomationWithUI
                 uint.TryParse(textBoxDPIInput.Text, out dpi);
                 uint.TryParse(textBoxCompressionRate.Text, out compressionRate);
 
-                await algorithm.ProcessPipeline(selectedFolders, cts.Token, dpi, comboBCompressionAlg.Text, compressionRate, selectedOverwriteMode, dpi_change_enabled);
+                await algorithm.ProcessPipeline(selectedFolders, cts.Token, dpi, comboBCompressionAlg.Text, compressionRate, selectedOverwriteMode, dpi_change_enabled, selectedOCRMode);
                 if (cts.IsCancellationRequested)
                 {
                     MessageBox.Show("Die Verarbeitung wurde abgebrochen.", "Abbruch", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -383,6 +387,18 @@ namespace AdobeAutomationWithUI
             else if (dialogResult == DialogResult.No)
             {
                 return;
+            }
+        }
+
+        private void comboBoxOCRMode_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBoxOCRMode.SelectedItem?.ToString() == OCRModeNames[0])
+            {
+                selectedOCRMode = OCRMode.Tesseract;
+            }
+            else
+            {
+                selectedOCRMode = comboBoxOCRMode.SelectedItem?.ToString() == OCRModeNames[1] ? OCRMode.Adobe : OCRMode.None;
             }
         }
     }

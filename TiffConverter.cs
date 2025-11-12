@@ -11,8 +11,14 @@ using Tesseract;     // Für OCR
 
 namespace AdobeAutomationWithUI
 {
+    public enum OCRMode
+    {
+        Tesseract,
+        Adobe,
+        None
+    }
     // Benutzerdefinierter Font Resolver für PdfSharp
-    
+
     public class CustomFontResolver : IFontResolver
     {
         // Pfad zum Fonts-Ordner relativ zum Anwendungsverzeichnis
@@ -71,7 +77,7 @@ namespace AdobeAutomationWithUI
         /// <returns></returns>
         public async Task ProcessPipeline(List<FolderSelectionInfo> selectedFolders,
             CancellationToken cancellationToken, uint targetDPI, string targetcompressionAlg, uint targetcompressionRate,
-            string overwrite_method, bool dpi_change_enabled)
+            string overwrite_method, bool dpi_change_enabled, OCRMode ocr_mode)
         {
             DPI = targetDPI;
             DPI_change = dpi_change_enabled;
@@ -99,10 +105,10 @@ namespace AdobeAutomationWithUI
                 Console.WriteLine($"DPI will be set to {DPI}");
             }
             Console.WriteLine($"Compression: {compressionAlg}, rate: {compressionRate}," );
-            await Task.Run(() => ProcessFolders(selectedFolders, cancellationToken));
+            await Task.Run(() => ProcessFolders(selectedFolders, cancellationToken, ocr_mode));
         }
 
-        private void ProcessFolders(List<FolderSelectionInfo> selectedFolders, CancellationToken cancellationToken)
+        private void ProcessFolders(List<FolderSelectionInfo> selectedFolders, CancellationToken cancellationToken, OCRMode ocr_mode)
         {
             foreach (FolderSelectionInfo folder in selectedFolders)
             {
@@ -161,13 +167,24 @@ namespace AdobeAutomationWithUI
                         Console.WriteLine($"Gefunden {tiffFiles.Length} TIFF-Dateien in '{outFolderPath}'");
                        
 
-                            try
-                            {
+                        try
+                        {
                             MergeTiffsToPdf(tiffFiles, outputPdfPath, cancellationToken);
                             Console.WriteLine($"TIFFs erfolgreich zu PDF zusammengeführt und komprimiert: '{outputPdfPath}'");
-
-                            PerformOcrOnPdf(outputPdfPath, folder.Language, cancellationToken); // Diese Methode erstellt nun ein durchsuchbares PDF
-                            // Die Erfolgsmeldung für OCR wird nun innerhalb von PerformOcrOnPdf ausgegeben.
+                            if (ocr_mode == OCRMode.Tesseract)
+                            {
+                                PerformOcrOnPdf(outputPdfPath, folder.Language, cancellationToken); // Diese Methode erstellt nun ein durchsuchbares PDF
+                            }
+                            else if (ocr_mode == OCRMode.Adobe)
+                            {
+                                // Rufen Sie hier Ihre Adobe OCR-Methode auf
+                                AdobeOcrProcessor adobeOcr = new AdobeOcrProcessor();
+                                adobeOcr.PerformAdobeOcr(outputPdfPath, cancellationToken);
+                            }
+                            else
+                            {
+                                Console.WriteLine("OCR-Modus ist auf 'None' gesetzt. Überspringe OCR.");
+                            }
                         }
                         catch (Exception ex)
                         {

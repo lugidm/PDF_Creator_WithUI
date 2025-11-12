@@ -117,22 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="toolTipDirectoryStructure.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <data name="textInputDirectory.ToolTip" xml:space="preserve">
-    <value>Folgende Ordnerstruktur ist nötig:
-
-"Titel-Folder\n" +
-"   |-&gt;scans\n" +
-"   |     |-&gt;out\n" +
-"   |     |      |-&gt;scan_tailor01.tif\n" +
-"   |     |      |-&gt;scan_tailor02.tif\n" +
-"   |     |      |-&gt;....\n" +
-"   |     |-&gt;scan_original01.jpeg\n" +
-"   |     |-&gt;scan_original02.jpeg\n" +
-"   |     |-&gt;...",</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="buttonOpenFileExplorer.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -142,18 +126,6 @@
         4343ZgfozRevWTqvKFkQaBaQeUbTzpgdoJkLsrYoWeQC+dwV7ywb9COZeZsCfJ1lg17xxCesaGjmiJwD
         Sg5ewKqqagorGp6lx4mtCGR4qhDZJPR3HSv6DnNEjgyCLHsCQ9HdyvFNDakAAAAASUVORK5CYII=
 </value>
-  </data>
-  <data name="buttonOpenFileExplorer.ToolTip" xml:space="preserve">
-    <value>Folgende Ordnerstruktur ist nötig:
-"Titel-Folder\n" +
-"   |-&gt;scans\n" +
-"   |     |-&gt;out\n" +
-"   |     |      |-&gt;scan_tailor01.tif\n" +
-"   |     |      |-&gt;scan_tailor02.tif\n" +
-"   |     |      |-&gt;....\n" +
-"   |     |-&gt;scan_original01.jpeg\n" +
-"   |     |-&gt;scan_original02.jpeg\n" +
-"   |     |-&gt;...",</value>
   </data>
   <data name="$this.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
